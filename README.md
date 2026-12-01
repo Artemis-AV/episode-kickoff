@@ -196,6 +196,18 @@ Commands and Shortcuts run in the background, even after you quit Episode Kickof
 
 This needs Episode Kickoff 0.0.7 or later.
 
+### Reply to the agent
+
+When a Claude Code or Codex run has finished, type in the box under it in **Automation Activity** and press **Return** (**Shift-Return** starts a new line). Use it to answer a question the agent asked, or to ask for changes or explanations: "use the short intro", "move take 2 first", "what did you cut?".
+
+- The agent picks up the same conversation, so it knows what it already did. It runs with your automation's command, so it has the same tools, permissions and instructions, in the same episode folder.
+- Your message and the agent's answer are added to the same run, and you get the usual notification when it's done.
+- When an agent ends by asking a question, the notification and the main window show the question, and **Automation Activity** shows it at the top with the reply box ready.
+- While it's still working, you can type your reply and send it when it finishes, or click **Stop** to reply right away.
+- Replies work while the automation still exists and still starts the same agent. Commands with pipes, wrapper scripts and other agents can't be replied to.
+
+This needs Episode Kickoff 0.0.8 or later.
+
 Tokens and other secrets are kept in your Mac's Keychain. Automations stay on your Mac: they're never exported with presets, so a preset someone sends you can't bring a command with it.
 
 ## Naming fields

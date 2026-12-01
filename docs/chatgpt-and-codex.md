@@ -86,7 +86,7 @@ Resolve has to be open while Codex works in it. Episode Kickoff opens the new pr
 
 - When a run for one of those shows finishes, Episode Kickoff starts Codex in the episode folder with your instructions and the episode's details.
 - Codex works in the background, even if you quit Episode Kickoff, and your Mac doesn't go to sleep on its own until Codex is done. If Episode Kickoff is still open when Codex finishes, you get a notification with the first line of its answer.
-- In the main window, **Show Activity** next to **Automations…** shows what Codex is doing while it works: each command it runs, each file it changes, each Resolve tool it uses, and its answer at the end (if more than one automation ran, the button is **Open Results…**). **File → Automation Activity…** shows it too, and **Stop** ends a run that's going the wrong way.
+- In the main window, **Show Activity** next to **Automations…** shows what Codex is doing while it works: each command it runs, each file it changes, each Resolve tool it uses, and its answer at the end (if more than one automation ran, the button is **Open Results…**). **File → Automation Activity…** shows it too, and **Stop** ends a run that's going the wrong way. To answer Codex or ask for changes, type in the box under a finished run and press Return: Codex picks up the same conversation (Episode Kickoff 0.0.8 or later).
 - To see what Codex did and ask for more, open its session in Terminal. Click **Open Episode Folder**, type `cd ` (with a space) in Terminal, drag the episode folder from Finder into the Terminal window, and press Return. Then run:
 
   ```sh
