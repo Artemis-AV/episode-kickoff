@@ -86,7 +86,7 @@ Resolve has to be open while Codex works in it. Episode Kickoff opens the new pr
 
 - When a run for one of those shows finishes, Episode Kickoff starts Codex in the episode folder with your instructions and the episode's details.
 - Codex works in the background, even if you quit Episode Kickoff, and your Mac doesn't go to sleep on its own until Codex is done. If Episode Kickoff is still open when Codex finishes, you get a notification with the first line of its answer.
-- In the main window, **Show Activity** next to **Automations…** shows what Codex is doing while it works: each command it runs, each file it changes, each Resolve tool it uses, and its answer at the end (if more than one automation ran, the button is **Open Results…**). **File → Automation Activity…** shows it too, and **Stop** ends a run that's going the wrong way. To answer Codex or ask for changes, type in the box under a finished run and press Return: Codex picks up the same conversation (Episode Kickoff 0.0.8 or later). With **Memory** turned on for the automation, Codex also remembers things about each show between episodes, and **File → Memory…** shows what it remembers (Episode Kickoff 0.0.9 or later). From 0.0.10, Codex also says what it's about to do before each step, and short summaries of its thinking show between its steps.
+- In the main window, **Show Activity** next to **Automations…** shows what Codex is doing while it works: each command it runs, each file it changes, each Resolve tool it uses, and its answer at the end (if more than one automation ran, the button is **Open Results…**). **File → Automation Activity…** shows it too, and **Stop** ends a run that's going the wrong way. To answer Codex or ask for changes, type in the box under a finished run and press Return: Codex picks up the same conversation (Episode Kickoff 0.0.8 or later). With **Memory** turned on for the automation, Codex also remembers things about each show between episodes, and **File → Memory…** shows what it remembers (Episode Kickoff 0.0.9 or later). From 0.1.0, Codex also says what it's about to do before each step, and short summaries of its thinking show between its steps.
 - To see what Codex did and ask for more, open its session in Terminal. Click **Open Episode Folder**, type `cd ` (with a space) in Terminal, drag the episode folder from Finder into the Terminal window, and press Return. Then run:
 
   ```sh
@@ -98,7 +98,7 @@ Resolve has to be open while Codex works in it. Episode Kickoff opens the new pr
 - **Use an OpenAI API key instead of your ChatGPT plan**: next to **Secret variable**, type `CODEX_API_KEY` as the **Name** and paste the key as the **Value**. Episode Kickoff keeps it in your Mac's Keychain and gives it to Codex only when this automation runs.
 - **Let Codex's commands use the internet**: add `-c sandbox_workspace_write.network_access=true` before the final `-`.
 - **Choose the model**: add `-m <model>` before the final `-`.
-- **Leave out Codex's thinking summaries** (0.0.10 or later): add `-c 'model_reasoning_summary="none"'` before the final `-`.
+- **Leave out Codex's thinking summaries** (0.1.0 or later): add `-c 'model_reasoning_summary="none"'` before the final `-`.
 
 ### If Codex doesn't run
 
@@ -123,7 +123,7 @@ Save the Resolve project and report the timeline names, transcript path, and any
 A request to finish or revise the edit returns it to review. Export only when the producer confirms after review that this episode and cut are finished and approved for delivery. Verify the approved timelines, ranges, and audio routing before rendering. If approval is repeated or a render is interrupted, verify existing outputs against the approved cut and complete only missing or failed deliverables. Return a changed cut to review before exporting again.
 ```
 
-In Episode Kickoff 0.0.10 or later, **New → Codex: edit, then stop for review before export** in **File → Automations…** fills in the Codex command and these instructions for you, with **Memory**, **Only after a run with no problems** and **Only once per episode** turned on. Tick your show under **Runs for**, and set up Resolve as in [Add the automation](#3-add-the-automation).
+In Episode Kickoff 0.1.0 or later, **New → Codex: edit, then stop for review before export** in **File → Automations…** fills in the Codex command and these instructions for you, with **Memory**, **Only after a run with no problems** and **Only once per episode** turned on. Tick your show under **Runs for**, and set up Resolve as in [Add the automation](#3-add-the-automation).
 
 In **File → Memory…**, select the show and add its transcript filename and approved graphic reference. Replace the example names below with your own. If an older note describes an effect you corrected, update that line so Codex picks up the correction.
 
