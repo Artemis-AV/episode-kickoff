@@ -133,6 +133,7 @@ Using ChatGPT or Codex? [ChatGPT and Codex](docs/chatgpt-and-codex.md) walks thr
    | **Claude scheduled task** | A [scheduled task](https://claude.ai/code/routines) in Claude that runs in the cloud | A Claude Pro, Max, Team or Enterprise plan. In the task, choose **⋯ → Edit**, click **+** under **Triggers** and choose **API**. Copy the **Fire URL**, then click **Generate token** and copy the token (it's shown once). |
    | **ChatGPT workspace agent** | A ChatGPT workspace agent, in the cloud | A ChatGPT Business, Enterprise or Edu workspace. Add an **API channel** to the agent and copy its trigger ID (`agtch_…`), and make an access token in **ChatGPT Admin → Access tokens** with the **Workspace Agents** scope. |
    | **Claude Code**, **Codex** or **Gemini CLI** | That command-line agent on your Mac, working in the episode folder | The agent installed and signed in. Codex works with a ChatGPT plan. |
+   | **Codex: edit, then stop for review before export** | Codex, with [instructions](docs/chatgpt-and-codex.md#edit-the-episode-and-stop-for-review) to finish the editable timelines and transcript, then stop until you approve the export (0.0.10 or later) | The same as for Codex |
    | **Other command** | Any command or script on your Mac | The command |
    | **Shortcut** | A shortcut from the Shortcuts app | The shortcut. It can use the ChatGPT app's **Ask ChatGPT** action, Apple Intelligence, or any other app's actions. |
    | **Webhook** | Zapier, Make, n8n, your own server, or any agent platform that starts from a webhook | The URL, plus a secret header if it needs one |
@@ -190,6 +191,7 @@ Commands and Shortcuts run in the background, even after you quit Episode Kickof
 **File → Automation Activity…**, or **Show Activity** next to **Automations…** after a run, lists the recent command and Shortcut runs and follows the one you pick while it works.
 
 - **Claude Code** (`claude -p …`) and **Codex** (`codex exec …`) show each step: what the agent says, every tool it uses (for example `DaVinci Resolve · run_script`), the commands it runs, the files it changes, anything that went wrong, and its final answer at the end. Episode Kickoff adds the option that makes them report their steps (`--output-format stream-json` for Claude Code, `--json` for Codex); a command with pipes, or one that already sets its output format, runs exactly as written.
+- From 0.0.10, Codex also says what it's about to do before each step, and short summaries of its thinking show between its steps. Its commands show without the shell wrapper and settings in front of them. To leave out the summaries, add `-c 'model_reasoning_summary="none"'` to the command, before the final `-`.
 - Other commands and Shortcuts show what they print.
 - **Stop** ends a run that's going the wrong way. What it already did stays done.
 - **Show Raw Log** opens the full log, and **Open Episode Folder** shows the episode in Finder.
