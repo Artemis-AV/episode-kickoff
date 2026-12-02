@@ -208,6 +208,18 @@ When a Claude Code or Codex run has finished, type in the box under it in **Auto
 
 This needs Episode Kickoff 0.0.8 or later.
 
+### Memory
+
+An agent can remember things about a show from one episode to the next: how names are spelled, which intro to use, the corrections you made last time. Each show has its own memory, and there's one for all shows.
+
+- Turn it on with **Memory** in **File → Automations…** (it's on for new Claude Code, Codex and Gemini automations). The agent gets the show's memory, and the all-shows one, with each episode.
+- Claude Code and Codex can update it themselves: when you tell the agent to remember or forget something (in a reply, for example), or when it learns something that will matter next time. It says in its answer what it changed, and the main window notes it too.
+- **File → Memory…** shows each memory, who changed it last and when, and lets you edit it or **Undo Last Change**. Every version is kept, so you can always go back.
+- One fact per line works best, for example "Name tags: Chad Scott, Nat, Mr. Global" or "Use AP-short at the front of the video version".
+- Memory stays on your Mac, in Episode Kickoff's own folder, and isn't exported with presets. A command can also find the files as `{memory_file}` and `{all_shows_memory_file}`.
+
+This needs Episode Kickoff 0.0.9 or later.
+
 Tokens and other secrets are kept in your Mac's Keychain. Automations stay on your Mac: they're never exported with presets, so a preset someone sends you can't bring a command with it.
 
 ## Naming fields
