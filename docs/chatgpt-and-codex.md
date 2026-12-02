@@ -108,6 +108,29 @@ Resolve has to be open while Codex works in it. Episode Kickoff opens the new pr
 - **Nothing happened in Resolve**: check that Resolve is open, that **External scripting using** is **Local**, and that `codex mcp list` shows the server. If the log says a tool call was cancelled, use the Resolve command from [Add the automation](#3-add-the-automation).
 - **Codex couldn't save a file**: it can only change files in the episode folder. Ask it to save there.
 
+### Edit the episode and stop for review
+
+Use this workflow when you want to review editable audio and video timelines in Resolve before Codex renders anything. In **File → Automations…**, select your local Codex automation, tick your show under **Runs for**, and turn on **Memory**, **Only after a run with no problems**, and **Only once per episode**. Paste the following into **Instructions**.
+
+```text
+When setup succeeds, open the episode project named in the handoff. Sync the imported takes and use the show memory to finish the audio and video review timelines. If work already exists, continue from the latest producer-reviewed edit and preserve manual changes.
+
+Save one timecoded .txt transcript in the episode's Transcript folder, using the show's filename. Time it to the edited audio edition, including the intro and ad breaks. If timing changes, update that same file.
+
+Save the Resolve project and report the timeline names, transcript path, and anything the producer should check. End the run here with the edit ready for review. Leave renders unqueued and skip media exports, including test encodes, previews, and final masters. Hold other delivery files until approval.
+
+A request to finish or revise the edit returns it to review. Export only when the producer confirms after review that this episode and cut are finished and approved for delivery. Verify the approved timelines, ranges, and audio routing before rendering. If approval is repeated or a render is interrupted, verify existing outputs against the approved cut and complete only missing or failed deliverables. Return a changed cut to review before exporting again.
+```
+
+In **File → Memory…**, select the show and add its transcript filename and approved graphic reference. Replace the example names below with your own. If an older note describes an effect you corrected, update that line so Codex picks up the correction.
+
+```text
+Save the audio-timed transcript as Transcript/EP042_Transcript.txt for episode 42. Substitute the current episode number each time.
+For the “Coming Up…” title, copy the editable gradient underlay from the opening teaser on “Video v2” in “Example Show EP 42”. Match the corrected placement, opacity and falloff. If the reference is unavailable, flag the title for review.
+```
+
+Open the saved timelines in Resolve. To request another edit, reply to the finished run in **File → Automation Activity…**. After review, a reply such as “I reviewed EP 43, audio v1 and video v2. They're finished. Export both.” authorizes delivery for those versions. You can also give that instruction directly in the resumed Codex session. The review step is an instruction the agent follows.
+
 ## ChatGPT workspace agent
 
 For ChatGPT Business, Enterprise and Edu workspaces. A workspace agent runs in ChatGPT's cloud and works with the apps connected to it, such as Google Drive or Slack. It can't open files on your Mac or use Resolve.
@@ -140,6 +163,8 @@ If ChatGPT is turned on in **System Settings → Apple Intelligence & Siri**, yo
 **Webhook**: Zapier, Make and n8n can start from a webhook and pass its `text` field to a ChatGPT or OpenAI step. In Episode Kickoff, click **New**, choose **Webhook**, and paste the webhook's URL. If the service needs a key, enter it under **Secret header**.
 
 ## Example instructions
+
+For a complete episode edit with manual export approval, see [Edit the episode and stop for review](#edit-the-episode-and-stop-for-review).
 
 Notes for the edit (Codex):
 
